@@ -1,0 +1,12 @@
+Phase 4 — Execute: Executive Summary¶
+Recommended Actions
+Enforce freight-coverage and minimum order-value floors before discounting.
+Why / Data Proof: All 149 negative-margin shipments (6.02% of 2,475 clean-cost orders) occur where freight_cost >= net_sales (149 / 149 exact match across every lane), with unprofitable orders averaging $525.73 in median net_sales against $661.28 in median freight_cost (126.87% median freight burden vs. 17.62% on profitable orders).
+Gate discounts above 20% with margin-floor approval—do not apply blanket caps.
+Why / Data Proof: Total discounts equal $334,563.24, led by 0%–10% ($184,127.89, 55.0%), where orders remain healthy. Margin compression spikes sharply above 20% (129 shipments): median margin drops from 83.67% (0%) to 69.26%, negative-margin share triples from 4.69% to 14.73%, and West >20% reaches 20.69%.
+Target carrier and lane interventions to Central and Mountain—and rebalance West volume where possible.
+Why / Data Proof: Central / Valley Express carries the highest loss rate (8.49%, 51 of 601) and highest combined exception rate (14.64%), with 7.86% of undiscounted Central orders already underwater. Mountain / Summit Cargo carries the heaviest freight burden (21.30% median, 43 losses). In the West, Pacific Line outperforms Apex Freight on both freight burden (15.75% vs. 18.19%) and loss rate (3.21% vs. 5.55%).
+Treat returns, delays, and missing delivery dates as hygiene/SLA work—not primary profit fixes.
+Why / Data Proof: Delivered orders generate 138 of 149 negative-margin rows (6.41%), while Returned (115, 4.65%) shows no significant carrier (p = 0.7206) or discount-tier (p = 0.7270) driver, and missing delivery dates (20, 0.81%) show no significant carrier concentration (p = 0.5421). For Delayed (208, 8.40%), observed transit_days medians sit at or below Delivered in three of four lanes, pointing to missing SLA/promised-date fields alongside the 20 missing delivery timestamps to backfill.
+Analytics Handoff (Next Technical Phase)
+Build regression and unit-economics models on net_sales, freight_cost, discount_pct, and lane indicators to test optimal discount ceilings, minimum order thresholds, and carrier-allocation trade-offs—and audit upstream EDI/SLA schemas before automating penalty rules.
